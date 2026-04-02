@@ -1,0 +1,28 @@
+const jwt = require('jsonwebtoken');
+const User = require('../models/User');
+
+/**
+ * Middleware to protect routes — verifies Bearer JWT token.
+ * Attaches the authenticated user to req.user.
+ */
+const protect = async (req, res, next) => {
+  let token;
+
+  if (req.headers.authorization && req.headers.authorization.startsWith('Bearer')) {
+    try {
+      token = req.headers.authorization.split(' ')[1];
+      const decoded = jwt.verify(token, process.env.JWT_SECRET);
+      // Attach user without password
+      req.user = await User.findById(decoded.id).select('-password');
+      return next();
+    } catch (err) {
+      return res.status(401).json({ message: 'Not authorised, token failed' });
+    }
+  }
+
+  if (!token) {
+    return res.status(401).json({ message: 'Not authorised, no token' });
+  }
+};
+
+module.exports = { protect };
