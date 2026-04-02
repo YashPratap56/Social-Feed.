@@ -41,14 +41,29 @@ npm run dev       # http://localhost:5173
 ```
 
 ## 🌐 Deployment
-| Service | Platform |
-|---------|----------|
-| Frontend | Vercel / Netlify |
-| Backend  | Render |
-| Database | MongoDB Atlas |
 
-> **For production:** update `frontend/.env` with your Render backend URL,  
-> and set `CLIENT_URL` in `backend/.env` to your Vercel/Netlify URL.
+### Backend (Render)
+1. **GitHub:** Push your `backend/` folder (or the whole repo) to GitHub.
+2. **New Web Service:** Create a new Web Service on Render.
+3. **Environment Variables:**
+   - `MONGO_URI`: Your MongoDB Atlas connection string.
+   - `JWT_SECRET`: A long random string.
+   - `CLIENT_URL`: The URL of your Vercel frontend (after it's deployed).
+4. **Build & Start:** 
+   - Build Command: `npm install`
+   - Start Command: `node server.js`
+
+### Frontend (Vercel)
+1. **GitHub:** Push your `frontend/` folder to GitHub.
+2. **New Project:** Import your repository into Vercel.
+3. **Framework Preset:** Vite.
+4. **Environment Variables:**
+   - `VITE_API_URL`: The URL of your Render backend (e.g., `https://social-feed-api.onrender.com`).
+5. **Deploy:** Vercel will build and host your app.
+
+---
+
+> **Note on Images:** Since Render has an ephemeral file system, uploaded images will be cleared periodically. For a production-ready persistent storage, consider integrating Cloudinary or AWS S3.
 
 ## ✨ Features
 - **Auth:** Signup / Login with JWT
